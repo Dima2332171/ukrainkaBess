@@ -1,0 +1,123 @@
+<button (click)="goBack()">Назад</button>
+<div class="main-content-wrapper">
+  <svg [attr.viewBox]="viewBox" class="oneline-diagram">
+
+    <g [attr.transform]="'translate(242, 104)'">
+      <g transform="scale(0.4)">
+        <rect x="0" y="0" width="40" height="40" fill="none" stroke="var(--color-element)" stroke-width="1"/>
+        <line x1="40" y1="0" x2="0" y2="40" stroke="var(--color-element)" stroke-width="1"/>
+        <path d="M5,12 Q9,9 13,12 Q17,15 18,12" fill="none" stroke="var(--color-element)" stroke-width="1"/>
+        <path d="M5,17 Q9,14 13,17 Q17,20 18,17" fill="none" stroke="var(--color-element)" stroke-width="1"/>
+        <line x1="27" y1="30" x2="33" y2="30" stroke="var(--color-element)" stroke-width="1"/>
+        <line x1="27" y1="33" x2="33" y2="33" stroke="var(--color-element)" stroke-width="1"/>
+      </g>
+    </g>
+    <line x1="250" y1="140" x2="250" y2="120" [style.stroke]="'var(--color-element)'" stroke-width="0.5"/>
+    <line x1="50" y1="140" x2="450" y2="140" [style.stroke]="'var(--color-element)'" stroke-width="1" class="busbar"/>
+
+    @for (dev of rack; track dev.id) {
+      <g>
+        <line [attr.x1]="dev.x" [attr.y1]="dev.y" [attr.x2]="dev.x" [attr.y2]="dev.y + 30"
+              [style.stroke]="'var(--color-element)'" stroke-width="0.5"/>
+        @if (dev.switchOn) {
+          <line
+            [attr.x1]="dev.x" [attr.y1]="dev.y + 10"
+            [attr.x2]="dev.x" [attr.y2]="dev.y + 17"
+            stroke="lime" stroke-width="1"
+            style="cursor:pointer"
+            (click)="toggleSwitch(dev)"/>
+        } @else {
+          <line
+            [attr.x1]="dev.x" [attr.y1]="dev.y + 10"
+            [attr.x2]="dev.x" [attr.y2]="dev.y + 17"
+            [style.stroke]="'var(--color-background)'"
+            stroke-width="1"/>
+          <line
+            [attr.x1]="dev.x + 4" [attr.y1]="dev.y + 10"
+            [attr.x2]="dev.x" [attr.y2]="dev.y + 17"
+            stroke="red" stroke-width="1"
+            style="cursor:pointer"
+            (click)="toggleSwitch(dev)"/>
+        }
+
+        <circle r="3" [attr.cx]="dev.x" [attr.cy]="dev.y + 23" fill="transparent"
+                [style.stroke]="'var(--color-element)'" stroke-width="0.5"/>
+        <g style="cursor:pointer">
+          <rect
+            [attr.x]="dev.x - 20"
+            [attr.y]="dev.y + 30"
+            width="40" height="60"
+            fill="none"
+            [style.stroke]="'var(--color-element)'"
+            stroke-width="0.5" style="cursor:pointer"/>
+
+          <text
+            [attr.x]="dev.x"
+            [attr.y]="dev.y + 25"
+            text-anchor="middle"
+            font-size="8"
+            [style.fill]="'var(--color-element)'">
+
+            <tspan
+              [attr.x]="dev.x"
+              dy="12"
+              font-weight="bold">
+              {{ dev.name }}
+            </tspan>
+
+            <tspan
+              [attr.x]="dev.x"
+              dy="0">
+            </tspan>
+
+            <tspan [attr.x]="dev.x - 18" dy="8" text-anchor="start">SOC:</tspan>
+            <tspan [attr.x]="dev.x + 10">{{ dev.soc }}%</tspan>
+
+            <tspan [attr.x]="dev.x - 18" dy="8" text-anchor="start">Sta:</tspan>
+            <tspan [attr.x]="dev.x + 10">{{ dev.status }}</tspan>
+
+            <tspan [attr.x]="dev.x - 18" dy="8" text-anchor="start">Tem:</tspan>
+            <tspan [attr.x]="dev.x + 10">{{ dev.temp }}°C</tspan>
+
+            <tspan [attr.x]="dev.x - 18" dy="8" text-anchor="start">Volt:</tspan>
+            <tspan [attr.x]="dev.x + 10">{{ dev.volt }}V</tspan>
+
+            <tspan [attr.x]="dev.x - 18" dy="8" text-anchor="start">Curr:</tspan>
+            <tspan [attr.x]="dev.x + 10">{{ dev.curr }}A</tspan>
+
+            <tspan [attr.x]="dev.x - 18" dy="8" text-anchor="start">Pow:</tspan>
+            <tspan [attr.x]="dev.x + 10">{{ dev.power }}kW</tspan>
+
+          </text>
+        </g>
+      </g>
+    }
+  </svg>
+
+  <div class="info-sidebar">
+    <h2>Информация о системе</h2>
+    <p>Здесь будет отображаться дополнительный текст, данные или легенда, не являющиеся частью самой SVG-схемы.</p>
+
+    <div>
+      <h3>Активные устройства:</h3>
+      <ul>
+        <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. A culpa delectus in rem totam ullam vitae
+          voluptatum?
+          Deserunt dignissimos explicabo id minima obcaecati similique! A cum doloremque est fugiat sed.
+        </li>
+        <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. A culpa delectus in rem totam ullam vitae
+          voluptatum?
+          Deserunt dignissimos explicabo id minima obcaecati similique! A cum doloremque est fugiat sed.
+        </li>
+        <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. A culpa delectus in rem totam ullam vitae
+          voluptatum?
+          Deserunt dignissimos explicabo id minima obcaecati similique! A cum doloremque est fugiat sed.
+        </li>
+        <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. A culpa delectus in rem totam ullam vitae
+          voluptatum?
+          Deserunt dignissimos explicabo id minima obcaecati similique! A cum doloremque est fugiat sed.
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

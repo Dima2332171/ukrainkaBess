@@ -1,0 +1,490 @@
+<div class="diagram-container">
+  <div class="up-arrow" (click)="openView('main')">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+      <path d="M6 15L12 9L18 15" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <svg [attr.viewBox]="viewBox" preserveAspectRatio="xMidYMid meet">
+
+
+    <!--MVC 10 mWh-->
+    @for (rect of mvc_10mWh; track rect.id) {
+      <g [attr.transform]="'translate(' + rect.x + ',' + rect.y + ')'">
+        <!--MVC-->
+        <rect width="200" height="320" fill="transparent" rx="5" stroke="black" stroke-dasharray="5,5"></rect>
+        <text x="170" y="15" text-anchor="middle" fill="black" font-weight="bold" font-size="14">
+          {{rect.name}}
+        </text>
+
+        <!-- Трансформатори - перехід до трансформаторів-->
+        @for (transformer of rect.transformers; track transformer.id) {
+          <g [attr.transform]="'translate(' + transformer.x + ',' + transformer.y + ')'">
+
+            <line x1="55" y1="-10" x2="55" y2="-20" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="-10" x2="50" y2="-1ъ24" stroke="black" stroke-width="1"/>
+
+
+            <circle cx="55" cy="4" r="2" fill="transparent" stroke="black"/>
+            <line x1="55" y1="24" x2="55" y2="6" stroke="black" stroke-width="1"/>
+            <!--Две нижние линии - крестик-->
+            <line x1="52" y1="21" x2="58" y2="27" stroke="black" stroke-width="1"/>
+            <line x1="58" y1="21" x2="52" y2="27" stroke="black" stroke-width="1"/>
+            <!--Можливо можна буде вмикати і вимикати-->
+            <line x1="55" y1="37" x2="48" y2="25" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="43" x2="55" y2="37" stroke="black" stroke-width="1"/>
+            <line x1="60" y1="43" x2="50" y2="43" stroke="black" stroke-width="1"/>
+
+            <!--Можливо можна буде вмикати і вимикати-->
+            <line x1="55" y1="60" x2="48" y2="47" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="70" x2="55" y2="60" stroke="black" stroke-width="1"/>
+            <!--Трансформатор струму-->
+            <g>
+              <text x="25" y="85" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+                TA
+              </text>
+              <circle cx="40" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="40" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="40" y1="90" x2="40" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="40" cy="70" r="2" fill="black" stroke="black"/>
+
+              <circle cx="55" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="55" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="55" y1="90" x2="55" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="55" cy="70" r="2" fill="black" stroke="black"/>
+
+              <circle cx="70" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="70" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="70" y1="90" x2="70" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="70" cy="70" r="2" fill="black" stroke="black"/>
+            </g>
+
+            <line x1="55" y1="95" x2="55" y2="90" stroke="black" stroke-width="1"/>
+
+            <!--Силовий трансформатор-->
+            <g (click)="openView('transformer', transformer.id)">
+              <!-- Лівий круг -->
+              <circle cx="40" cy="145" r="20" fill="transparent" stroke="black"/>
+              <line x1="40" y1="145" x2="40" y2="158" stroke="black" stroke-width="1"/>  <!-- вниз -->
+              <line x1="40" y1="145" x2="31" y2="135" stroke="black" stroke-width="1"/>  <!-- вверх влево -->
+              <line x1="40" y1="145" x2="49" y2="135" stroke="black" stroke-width="1"/>  <!-- вверх вправо -->
+
+              <!-- Правий круг -->
+              <circle cx="75" cy="145" r="20" fill="transparent" stroke="black"/>
+              <line x1="75" y1="145" x2="75" y2="158" stroke="black" stroke-width="1"/>  <!-- вниз -->
+              <line x1="75" y1="145" x2="66" y2="135" stroke="black" stroke-width="1"/>  <!-- вверх влево -->
+              <line x1="75" y1="145" x2="84" y2="135" stroke="black" stroke-width="1"/>  <!-- вверх вправо -->
+              <!-- Верхній круг -->
+              <circle cx="57" cy="115" r="20" fill="transparent" stroke="black"/>
+              <polygon
+                points="57,101  68,124  46,124"
+                fill="transparent"
+                stroke="black"
+                stroke-width="1"
+              />
+
+              <text x="20" y="128" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+                T
+              </text>
+            </g>
+
+            <line x1="40" y1="164" x2="40" y2="175" stroke="black" stroke-width="1"/>
+
+            <line x1="75" y1="164" x2="75" y2="175" stroke="black" stroke-width="1"/>
+
+            <line x1="40" y1="175" x2="10" y2="175" stroke="black" stroke-width="1"/>
+
+            <line x1="75" y1="175" x2="110" y2="175" stroke="black" stroke-width="1"/>
+
+
+            <line x1="10" y1="175" x2="10" y2="188" stroke="black" stroke-width="1"/>
+            <line x1="110" y1="175" x2="110" y2="188" stroke="black" stroke-width="1"/>
+
+            <text x="120" y="148" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+              35/0.8
+            </text>
+            <text x="120" y="158" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+              9600 кВА
+            </text>
+
+
+          </g>
+        }
+
+        <!--SOC-->
+        <text x="100" y="228" text-anchor="middle" fill="black" font-weight="bold" font-size="19">
+          {{ rect.soc }}%
+        </text>
+        <!-- Інвертора - перехід до інверторів-->
+        @for (inverter of rect.inverters; track inverter.id) {
+          <g [attr.transform]="'translate(' + inverter.x + ',' + inverter.y + ')'"
+             (click)="openView('inverter', inverter.id)">
+            <rect x="-22" y="-22" width="44" height="44" fill="transparent" stroke="black" stroke-width="1"/>
+            <line x1="20" y1="-20" x2="-20" y2="20" stroke="black" stroke-width="1"/>
+            <path d="M-15,-8 Q-11,-11 -7,-8 Q-3,-5 -2,-8" fill="none" stroke="black" stroke-width="1"/>
+            <path d="M-15,-3 Q-11,-6 -7,-3 Q-3,0 -2,-3" fill="none" stroke="black" stroke-width="1"/>
+            <line x1="7,10" x2="13,10" stroke="black" stroke-width="1"/>
+            <line x1="7,13" x2="13,13" stroke="black" stroke-width="1"/>
+            <line x1="0" y1="10" x2="15" y2="10" stroke="black" stroke-width="1"/>
+            <line x1="0" y1="15" x2="15" y2="15" stroke="black" stroke-width="1"/>
+
+            <!--Покази інвертора-->
+            <text x="0" y="38" text-anchor="middle" fill="black" font-weight="bold" font-size="14">
+              {{ inverter.p }}
+            </text>
+
+            <line x1="-20" y1="23" x2="-20" y2="43" stroke="black" stroke-width="1"/>
+            <line x1="20" y1="23" x2="20" y2="43" stroke="black" stroke-width="1"/>
+
+            <line x1="-30" y1="43" x2="-20" y2="43" stroke="black" stroke-width="1"/>
+            <line x1="30" y1="43" x2="20" y2="43" stroke="black" stroke-width="1"/>
+
+            <line x1="-30" y1="43" x2="-30" y2="58" stroke="black" stroke-width="1"/>
+            <line x1="30" y1="43" x2="30" y2="58" stroke="black" stroke-width="1"/>
+
+
+          </g>
+        }
+
+        <!--BESS - перехід до stack-->
+        @for (bess of rect.bess; track bess.id) {
+          <g [attr.transform]="'translate(' + bess.x + ',' + bess.y + ')'" (click)="openView('stack', bess.id)">
+            <!--Статус BESS-->
+            <circle cx="38" cy="5" r="3" stroke="green" fill="green"/>
+            <rect width="43" height="40" fill="transparent" rx="5" stroke="black"></rect>
+            <text x="2" y="10" fill="black" font-weight="bold" font-size="10">
+              {{ bess.id }}
+            </text>
+          </g>
+        }
+      </g>
+    }
+
+    <!--MVC 20 mWh-->
+    @for (rect of mvc_20mWh; track rect.id) {
+      <g [attr.transform]="'translate(' + rect.x + ',' + rect.y + ')'">
+        <!--MVC-->
+        <rect width="404" height="320" fill="transparent" rx="5" stroke="black" stroke-dasharray="5,5"></rect>
+        <text x="370" y="15" text-anchor="middle" fill="black" font-weight="bold" font-size="14">
+          {{rect.name}}
+        </text>
+
+        <!-- Трансформатори - перехід до трансформаторів-->
+        @for (transformer of rect.transformers; track transformer.id) {
+          <g [attr.transform]="'translate(' + transformer.x + ',' + transformer.y + ')'">
+            <line x1="55" y1="-10" x2="55" y2="-20" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="-10" x2="50" y2="-1ъ24" stroke="black" stroke-width="1"/>
+
+
+            <circle cx="55" cy="4" r="2" fill="transparent" stroke="black"/>
+            <line x1="55" y1="24" x2="55" y2="6" stroke="black" stroke-width="1"/>
+            <!--Две нижние линии - крестик-->
+            <line x1="52" y1="21" x2="58" y2="27" stroke="black" stroke-width="1.3"/>
+            <line x1="58" y1="21" x2="52" y2="27" stroke="black" stroke-width="1.3"/>
+            <!--Можливо можна буде вмикати і вимикати-->
+            <line x1="55" y1="37" x2="48" y2="25" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="43" x2="55" y2="37" stroke="black" stroke-width="1"/>
+            <line x1="60" y1="43" x2="50" y2="43" stroke="black" stroke-width="1"/>
+
+            <!--Можливо можна буде вмикати і вимикати-->
+            <line x1="55" y1="60" x2="48" y2="47" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="70" x2="55" y2="60" stroke="black" stroke-width="1"/>
+            <!--Трансформатор струму-->
+            <g>
+              <text x="25" y="85" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+                TA
+              </text>
+              <circle cx="40" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="40" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="40" y1="90" x2="40" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="40" cy="70" r="2" fill="black" stroke="black"/>
+
+              <circle cx="55" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="55" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="55" y1="90" x2="55" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="55" cy="70" r="2" fill="black" stroke="black"/>
+
+              <circle cx="70" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="70" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="70" y1="90" x2="70" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="70" cy="70" r="2" fill="black" stroke="black"/>
+            </g>
+
+            <line x1="55" y1="95" x2="55" y2="90" stroke="black" stroke-width="1"/>
+
+            <!--Силовий трансформатор-->
+            <g (click)="openView('transformer', transformer.id)">
+              <!-- Лівий круг -->
+              <circle cx="40" cy="145" r="20" fill="transparent" stroke="black"/>
+              <line x1="40" y1="145" x2="40" y2="158" stroke="black" stroke-width="1"/>  <!-- вниз -->
+              <line x1="40" y1="145" x2="31" y2="135" stroke="black" stroke-width="1"/>  <!-- вверх влево -->
+              <line x1="40" y1="145" x2="49" y2="135" stroke="black" stroke-width="1"/>  <!-- вверх вправо -->
+              <!-- Правий круг -->
+              <circle cx="75" cy="145" r="20" fill="transparent" stroke="black"/>
+              <line x1="75" y1="145" x2="75" y2="158" stroke="black" stroke-width="1"/>  <!-- вниз -->
+              <line x1="75" y1="145" x2="66" y2="135" stroke="black" stroke-width="1"/>  <!-- вверх влево -->
+              <line x1="75" y1="145" x2="84" y2="135" stroke="black" stroke-width="1"/>  <!-- вверх вправо -->
+              <!-- Верхній круг -->
+              <circle cx="57" cy="115" r="20" fill="transparent" stroke="black"/>
+              <polygon
+                points="57,101  68,124  46,124"
+                fill="transparent"
+                stroke="black"
+                stroke-width="1"
+              />
+            </g>
+
+            <line x1="40" y1="164" x2="40" y2="175" stroke="black" stroke-width="1"/>
+
+            <line x1="75" y1="164" x2="75" y2="175" stroke="black" stroke-width="1"/>
+
+            <line x1="-40" y1="175" x2="40" y2="175" stroke="black" stroke-width="1"/>
+
+            <line x1="75" y1="175" x2="160" y2="175" stroke="black" stroke-width="1"/>
+
+
+            <line x1="-40" y1="175" x2="-40" y2="188" stroke="black" stroke-width="1"/>
+            <line x1="160" y1="175" x2="160" y2="188" stroke="black" stroke-width="1"/>
+
+            <text x="120" y="148" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+              35/0.8
+            </text>
+            <text x="120" y="158" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+              9600 кВА
+            </text>
+
+            <text x="20" y="128" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+              T
+            </text>
+
+          </g>
+        }
+
+        <!--SOC-->
+        <text x="200" y="225" text-anchor="middle" fill="black" font-weight="bold" font-size="19">
+          {{ rect.soc }}%
+        </text>
+        @for (inverter of rect.inverters; track inverter.id) {
+          <g [attr.transform]="'translate(' + inverter.x + ',' + inverter.y + ')'"
+             (click)="openView('inverter', inverter.id)">
+            <rect x="-22" y="-22" width="44" height="44" fill="transparent" stroke="black" stroke-width="1"/>
+            <line x1="20" y1="-20" x2="-20" y2="20" stroke="black" stroke-width="1"/>
+            <path d="M-15,-8 Q-11,-11 -7,-8 Q-3,-5 -2,-8" fill="none" stroke="black" stroke-width="1"/>
+            <path d="M-15,-3 Q-11,-6 -7,-3 Q-3,0 -2,-3" fill="none" stroke="black" stroke-width="1"/>
+            <line x1="7,10" x2="13,10" stroke="black" stroke-width="1"/>
+            <line x1="7,13" x2="13,13" stroke="black" stroke-width="1"/>
+            <line x1="0" y1="10" x2="15" y2="10" stroke="black" stroke-width="1"/>
+            <line x1="0" y1="15" x2="15" y2="15" stroke="black" stroke-width="1"/>
+
+
+            <!--Покази інвертора-->
+            <text x="45" y="25" text-anchor="middle" fill="black" font-weight="bold" font-size="14">
+              {{ inverter.p }}
+            </text>
+          </g>
+
+          <!--Лінія 1 від бес до інвертора 1-->
+          <line x1="25" y1="278" x2="25" y2="250" stroke="black" stroke-width="1"/>
+          <line x1="25" y1="250" x2="80" y2="250" stroke="black" stroke-width="1"/>
+          <line x1="80" y1="250" x2="80" y2="242" stroke="black" stroke-width="1"/>
+
+          <!--Лінія 2 від бес до інвертора 1-->
+          <line x1="75" y1="278" x2="75" y2="260" stroke="black" stroke-width="1"/>
+          <line x1="75" y1="260" x2="95" y2="260" stroke="black" stroke-width="1"/>
+          <line x1="95" y1="260" x2="95" y2="242" stroke="black" stroke-width="1"/>
+
+
+          <!--Лінія 3 від бес до інвертора 1-->
+          <line x1="125" y1="278" x2="125" y2="260" stroke="black" stroke-width="1"/>
+          <line x1="105" y1="260" x2="125" y2="260" stroke="black" stroke-width="1"/>
+          <line x1="105" y1="260" x2="105" y2="242" stroke="black" stroke-width="1"/>
+
+
+          <!--Лінія 4 від бес до інвертора 1-->
+          <line x1="175" y1="278" x2="175" y2="250" stroke="black" stroke-width="1"/>
+          <line x1="175" y1="250" x2="120" y2="250" stroke="black" stroke-width="1"/>
+          <line x1="120" y1="250" x2="120" y2="242" stroke="black" stroke-width="1"/>
+
+          <!--Лінія 1 від бес до інвертора 2-->
+          <line x1="225" y1="278" x2="225" y2="250" stroke="black" stroke-width="1"/>
+          <line x1="225" y1="250" x2="280" y2="250" stroke="black" stroke-width="1"/>
+          <line x1="280" y1="250" x2="280" y2="242" stroke="black" stroke-width="1"/>
+
+          <!--Лінія 2 від бес до інвертора 2-->
+          <line x1="275" y1="278" x2="275" y2="260" stroke="black" stroke-width="1"/>
+          <line x1="275" y1="260" x2="295" y2="260" stroke="black" stroke-width="1"/>
+          <line x1="295" y1="260" x2="295" y2="242" stroke="black" stroke-width="1"/>
+
+
+          <!--Лінія 3 від бес до інвертора 2-->
+          <line x1="325" y1="278" x2="325" y2="260" stroke="black" stroke-width="1"/>
+          <line x1="325" y1="260" x2="305" y2="260" stroke="black" stroke-width="1"/>
+          <line x1="305" y1="260" x2="305" y2="242" stroke="black" stroke-width="1"/>
+
+
+          <!--Лінія 3 від бес до інвертора 2-->
+          <line x1="375" y1="278" x2="375" y2="250" stroke="black" stroke-width="1"/>
+          <line x1="375" y1="250" x2="320" y2="250" stroke="black" stroke-width="1"/>
+          <line x1="320" y1="250" x2="320" y2="242" stroke="black" stroke-width="1"/>
+
+
+        }
+
+
+        <!--BESS - перехід до stack-->
+        @for (bess of rect.bess; track bess.id) {
+          <g [attr.transform]="'translate(' + bess.x + ',' + bess.y + ')'" (click)="openView('stack', bess.id)">
+            <!--Статус BESS-->
+            <circle cx="38" cy="5" r="3" stroke="green" fill="green"/>
+            <rect width="43" height="40" fill="transparent" rx="5" stroke="black"></rect>
+            <text x="2" y="10" fill="black" font-weight="bold" font-size="10">
+              {{ bess.id }}
+            </text>
+          </g>
+        }
+      </g>
+    }
+
+
+    @for (rect of mvc_15mWh; track rect.id) {
+      <g [attr.transform]="'translate(' + rect.x + ',' + rect.y + ')'">
+        <rect width="150" height="320" fill="transparent" rx="5" stroke="black" stroke-dasharray="5,5"></rect>
+        <text x="120" y="15" text-anchor="middle" fill="black" font-weight="bold" font-size="14">
+          {{rect.name}}
+        </text>
+
+        @for (transformer of rect.transformers; track transformer.id) {
+          <g [attr.transform]="'translate(' + transformer.x + ',' + transformer.y + ')'">
+
+            <line x1="55" y1="-10" x2="55" y2="-20" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="-10" x2="50" y2="-1ъ24" stroke="black" stroke-width="1"/>
+
+
+            <circle cx="55" cy="4" r="2" fill="transparent" stroke="black"/>
+            <line x1="55" y1="24" x2="55" y2="6" stroke="black" stroke-width="1"/>
+            <!--Две нижние линии - крестик-->
+            <line x1="52" y1="21" x2="58" y2="27" stroke="black" stroke-width="1.3"/>
+            <line x1="58" y1="21" x2="52" y2="27" stroke="black" stroke-width="1.3"/>
+            <!--Можливо можна буде вмикати і вимикати-->
+            <line x1="55" y1="37" x2="48" y2="25" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="43" x2="55" y2="37" stroke="black" stroke-width="1"/>
+            <line x1="60" y1="43" x2="50" y2="43" stroke="black" stroke-width="1"/>
+
+            <!--Можливо можна буде вмикати і вимикати-->
+            <line x1="55" y1="60" x2="48" y2="47" stroke="black" stroke-width="1"/>
+            <line x1="55" y1="70" x2="55" y2="60" stroke="black" stroke-width="1"/>
+            <!--Трансформатор струму-->
+            <g>
+              <text x="25" y="85" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+                TA
+              </text>
+              <circle cx="40" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="40" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="40" y1="90" x2="40" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="40" cy="70" r="2" fill="black" stroke="black"/>
+
+              <circle cx="55" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="55" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="55" y1="90" x2="55" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="55" cy="70" r="2" fill="black" stroke="black"/>
+
+              <circle cx="70" cy="90" r="2" fill="black" stroke="black"/>
+              <circle cx="70" cy="80" r="5" fill="transparent" stroke="black"/>
+              <line x1="70" y1="90" x2="70" y2="70" stroke="black" stroke-width="1"/>
+              <circle cx="70" cy="70" r="2" fill="black" stroke="black"/>
+            </g>
+
+            <line x1="55" y1="95" x2="55" y2="90" stroke="black" stroke-width="1"/>
+
+            <!--            Силовий трансформатор-->
+            <g (click)="openView('transformer', transformer.id)">
+              <!-- Лівий круг -->
+              <circle cx="60" cy="150" r="20" fill="transparent" stroke="black"/>
+              <line x1="60" y1="150" x2="60" y2="163" stroke="black" stroke-width="1"/>  <!-- вниз -->
+              <line x1="60" y1="150" x2="51" y2="140" stroke="black" stroke-width="1"/>  <!-- вверх влево -->
+              <line x1="60" y1="150" x2="69" y2="140" stroke="black" stroke-width="1"/>  <!-- вверх вправо -->
+
+              <!-- Верхній круг -->
+              <circle cx="57" cy="115" r="20" fill="transparent" stroke="black"/>
+              <polygon
+                points="57,101  68,124  46,124"
+                fill="transparent"
+                stroke="black"
+                stroke-width="1"
+              />
+            </g>
+
+
+            <text x="110" y="148" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+              35/0.8
+            </text>
+            <text x="110" y="158" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+              3600 кВА
+            </text>
+
+            <text x="30" y="128" text-anchor="middle" fill="black" font-weight="bold" font-size="10">
+              T
+            </text>
+
+
+            <line x1="60" y1="189" x2="60" y2="170" stroke="black" stroke-width="1"/>
+
+          </g>
+        }
+
+        <!--SOC-->
+        <text x="120" y="225" text-anchor="middle" fill="black" font-weight="bold" font-size="19">
+          {{ rect.soc }}%
+        </text>
+
+        @for (inverter of rect.inverters; track inverter.id) {
+          <g [attr.transform]="'translate(' + inverter.x + ',' + inverter.y + ')'"
+             (click)="openView('inverter', inverter.id)">
+            <rect x="-22" y="-22" width="44" height="44" fill="transparent" stroke="black" stroke-width="1"/>
+            <line x1="20" y1="-20" x2="-20" y2="20" stroke="black" stroke-width="1"/>
+            <path d="M-15,-8 Q-11,-11 -7,-8 Q-3,-5 -2,-8" fill="none" stroke="black" stroke-width="1"/>
+            <path d="M-15,-3 Q-11,-6 -7,-3 Q-3,0 -2,-3" fill="none" stroke="black" stroke-width="1"/>
+            <line x1="7,10" x2="13,10" stroke="black" stroke-width="1"/>
+            <line x1="7,13" x2="13,13" stroke="black" stroke-width="1"/>
+            <line x1="0" y1="10" x2="15" y2="10" stroke="black" stroke-width="1"/>
+            <line x1="0" y1="15" x2="15" y2="15" stroke="black" stroke-width="1"/>
+
+            <!--Покази інвертора-->
+            <text x="-45" y="25" text-anchor="middle" fill="black" font-weight="bold" font-size="14">
+              {{ inverter.p }}
+            </text>
+          </g>
+
+
+
+          <!--Лінія 1 від BESS до інвертора-->
+          <line x1="25" y1="279" x2="25" y2="252" stroke="black" stroke-width="1"/>
+          <line x1="25" y1="252" x2="55" y2="252" stroke="black" stroke-width="1"/>
+          <line x1="55" y1="252" x2="55" y2="242" stroke="black" stroke-width="1"/>
+          <!--Лінія 2 від BESS до інвертора-->
+          <line x1="70" y1="279" x2="70" y2="242" stroke="black" stroke-width="1"/>
+          <!--Лінія 3 від BESS до інвертора-->
+          <line x1="125" y1="279" x2="125" y2="252" stroke="black" stroke-width="1"/>
+          <line x1="85" y1="252" x2="125" y2="252" stroke="black" stroke-width="1"/>
+          <line x1="85" y1="252" x2="85" y2="242" stroke="black" stroke-width="1"/>
+
+
+        }
+
+
+        <!--BESS - перехід до stack-->
+        @for (bess of rect.bess; track bess.id) {
+          <g [attr.transform]="'translate(' + bess.x + ',' + bess.y + ')'" (click)="openView('stack', bess.id)">
+            <!--Статус BESS-->
+            <circle cx="38" cy="5" r="3" stroke="green" fill="green"/>
+            <rect width="43" height="40" fill="transparent" rx="5" stroke="black"></rect>
+            <text x="2" y="10" fill="black" font-weight="bold" font-size="10">
+              {{ bess.id }}
+            </text>
+          </g>
+        }
+      </g>
+    }
+
+
+  </svg>
+</div>

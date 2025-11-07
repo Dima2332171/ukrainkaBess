@@ -1,0 +1,387 @@
+<div class="diagram-container">
+  <svg [attr.viewBox]="viewBox" preserveAspectRatio="xMidYMid meet">
+    <!--ОРУ-->
+    @for (rmu of oru; track rmu.id) {
+      <g [attr.transform]="'translate(' + rmu.x + ',' + rmu.y + ')'">
+        <rect width="270" height="330" fill="transparent" rx="5" stroke="black"></rect>
+
+      </g>
+    }
+
+    <!--Лінія від 21 комірки до ОРУ-->
+    <line x1="880" y1="70" x2="880" y2="40" stroke="black" stroke-width="1"/>
+    <line x1="20" y1="70" x2="880" y2="70" stroke="black" stroke-width="1"/>
+    <line x1="20" y1="70" x2="20" y2="340" stroke="black" stroke-width="1"/>
+    <line x1="20" y1="340" x2="100" y2="340" stroke="black" stroke-width="1"/>
+
+    <!--Лінія від 22 комірки до ОРУ-->
+    <line x1="1355" y1="70" x2="1355" y2="40" stroke="black" stroke-width="1"/>
+    <line x1="1355" y1="70" x2="2070" y2="70" stroke="black" stroke-width="1"/>
+    <line x1="2070" y1="70" x2="2070" y2="340" stroke="black" stroke-width="1"/>
+    <line x1="1990" y1="340" x2="2070" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <!--Шина КРПЗ 35кВ-->
+    <line x1="40" y1="95" x2="1035" y2="95" stroke="black" stroke-width="1"/>
+    <line x1="1055" y1="95" x2="2050" y2="95" stroke="black" stroke-width="1"/>
+
+    <line x1="40" y1="100" x2="1035" y2="100" stroke="black" stroke-width="1"/>
+    <line x1="1055" y1="100" x2="2050" y2="100" stroke="black" stroke-width="1"/>
+
+
+    @for (rmu of krpz; track rmu.id) {
+
+      <g [attr.transform]="'translate(' + rmu.x + ',' + rmu.y + ')'">
+        <!--<rect width="80" height="200" fill="transparent" rx="5" stroke="black"></rect>-->
+        @if(rmu.different === 'option1'){
+          <!--19 комірка-->
+          <text x="40" y="-30" text-anchor="middle" fill="black" font-size="14">
+            {{ rmu.name }}
+          </text>
+          <circle cx="40" cy="-23" r="2" fill="black" stroke="black"/>
+          <!--Основна лінія через комірку-->
+          <line x1="40" y1="150" x2="40" y2="-20" stroke="black" stroke-width="1"/>
+
+          <!--2 стрілки вверх-->
+          <path d="M35,10 L40,0 L45,10" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35,20 L40,10 L45,20" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!--2 стрілки вниз-->
+          <path d="M35,40 L40,50 L45,40" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35,50 L40,60 L45,50" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <line  x1="38" y1="150" x2="42" y2="150" stroke="black" stroke-width="1"/>
+          <line x1="46" y1="152" x2="40" y2="170" stroke="black" stroke-width="1"/>
+          <line x1="40" y1="170" x2="40" y2="180" stroke="black" stroke-width="1"/>
+
+          <line x1="36" y1="181" x2="44" y2="181" stroke="black" stroke-width="1"/>
+          <line x1="38" y1="183" x2="42" y2="183" stroke="black" stroke-width="1"/>
+          <line x1="39" y1="185" x2="41" y2="185" stroke="black" stroke-width="1"/>
+
+        }
+
+        @if(rmu.different === 'option2'){
+          <text x="40" y="-30" text-anchor="middle" fill="black" font-size="14">
+            {{ rmu.name }}
+          </text>
+          <circle cx="40" cy="-23" r="2" fill="black" stroke="black"/>
+          <line x1="40" y1="120" x2="40" y2="-20" stroke="black" stroke-width="1"/>
+
+          <!--2 стрілки вверх-->
+          <path d="M35,10 L40,0 L45,10" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35,20 L40,10 L45,20" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <circle cx="40" cy="30" r="2" fill="black" stroke="black"/>
+          <line x1="20" y1="30" x2="60" y2="30" stroke="black" stroke-width="1"/>
+
+          <line x1="20" y1="30" x2="20" y2="70" stroke="black" stroke-width="1"/>
+          <line x1="18" y1="70" x2="22" y2="70" stroke="black" stroke-width="1"/>
+          <line x1="25" y1="70" x2="20" y2="85" stroke="black" stroke-width="1"/>
+          <line x1="20" y1="85" x2="20" y2="95" stroke="black" stroke-width="1"/>
+          <line x1="15" y1="95" x2="25" y2="95" stroke="black" stroke-width="1"/>
+          <line x1="17" y1="97" x2="23" y2="97" stroke="black" stroke-width="1"/>
+          <line x1="19" y1="99" x2="21" y2="99" stroke="black" stroke-width="1"/>
+
+
+
+          <line x1="60" y1="30" x2="60" y2="75" stroke="black" stroke-width="1"/>
+          <rect x="55" y="75" width="10" height="20" fill="transparent" stroke="black"></rect>
+          <line x1="60" y1="95" x2="60" y2="100" stroke="black" stroke-width="1"/>
+          <line x1="55" y1="101" x2="65" y2="101" stroke="black" stroke-width="1"/>
+          <line x1="57" y1="103" x2="63" y2="103" stroke="black" stroke-width="1"/>
+          <line x1="59" y1="105" x2="61" y2="105" stroke="black" stroke-width="1"/>
+
+
+
+
+          <rect x="35" y="40" width="10" height="25" fill="transparent" stroke="black"></rect>
+
+
+          <circle cx="40" cy="128" r="8" fill="transparent" stroke="black"/>
+          <line x1="40" y1="128" x2="40" y2="132" stroke="black" stroke-width="1"/>        <!-- вниз -->
+          <line x1="40" y1="128" x2="36.7" y2="124.7" stroke="black" stroke-width="1"/>    <!-- вверх влево -->
+          <line x1="40" y1="128" x2="43.3" y2="124.7" stroke="black" stroke-width="1"/>    <!-- вверх вправо -->
+
+          <circle cx="40" cy="142" r="8" fill="transparent" stroke="black"/>
+          <line x1="40" y1="142" x2="40" y2="146" stroke="black" stroke-width="1"/>        <!-- вниз -->
+          <line x1="40" y1="142" x2="36.7" y2="138.7" stroke="black" stroke-width="1"/>    <!-- вверх влево -->
+          <line x1="40" y1="142" x2="43.3" y2="138.7" stroke="black" stroke-width="1"/>    <!-- вверх вправо -->
+
+          <circle cx="28" cy="136" r="8" fill="transparent" stroke="black"/>
+          <line x1="28" y1="136" x2="28" y2="140" stroke="black" stroke-width="1"/>        <!-- вниз -->
+          <line x1="28" y1="136" x2="24.7" y2="132.7" stroke="black" stroke-width="1"/>    <!-- вверх влево -->
+          <line x1="28" y1="136" x2="31.3" y2="132.7" stroke="black" stroke-width="1"/>    <!-- вверх вправо -->
+
+          <circle cx="52" cy="136" r="8" fill="transparent" stroke="black"/>
+          <polygon
+            points="52,131.6  48.3,136.2  55.7,136.2"
+            fill="none"
+            stroke="black"
+            stroke-width="1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        }
+
+        @if(rmu.different === 'option3'){
+          <text x="40" y="-30" text-anchor="middle" fill="black" font-size="14">
+            {{ rmu.name }}
+          </text>
+          <circle cx="40" cy="-23" r="2" fill="black" stroke="black"/>
+          <line x1="40" y1="130" x2="40" y2="-20" stroke="black" stroke-width="1"/>
+          <line x1="40" y1="130" x2="130" y2="130" stroke="black" stroke-width="1"/>
+          <circle cx="130" cy="130" r="2" fill="black" stroke="black"/>
+
+          <!--2 стрілки вверх-->
+          <path d="M35,10 L40,0 L45,10" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35,20 L40,10 L45,20" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <!--Вакуумний вимикач-->
+          @if(rmu.breaker){
+            <g class="breaker" (click)="toggleBreaker(rmu)">
+              <rect x="10" y="10" width="40" height="40" fill="transparent"/>
+              <line x1="40" y1="40" x2="40" y2="20" stroke="green" stroke-width="3"/>
+            </g>
+
+          }
+          @if(!rmu.breaker){
+            <g class="breaker" (click)="toggleBreaker(rmu)">
+              <rect x="20" y="10" width="40" height="40" fill="transparent"/>
+              <line x1="40" y1="40" x2="40" y2="20" stroke="#f0f0f0" stroke-width="3"/>
+              <line x1="40" y1="40" x2="30" y2="20" stroke="red" stroke-width="2"/>
+            </g>
+          }
+
+
+          <!--          <rect x="33" y="22" width="15" height="15" fill="white" stroke="black" stroke-width="1"/>-->
+            <!--2 стрілки вниз-->
+          <path d="M35,40 L40,50 L45,40" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35,50 L40,60 L45,50" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <circle cx="40" cy="110" r="2" fill="black" stroke="black"/>
+          <circle cx="40" cy="100" r="5" fill="transparent" stroke="black"/>
+          <circle cx="40" cy="90" r="2" fill="black" stroke="black"/>
+
+          <line x1="25" y1="110" x2="25" y2="90" stroke="black" stroke-width="1"/>
+          <circle cx="25" cy="110" r="2" fill="black" stroke="black"/>
+          <circle cx="25" cy="100" r="5" fill="transparent" stroke="black"/>
+          <circle cx="25" cy="90" r="2" fill="black" stroke="black"/>
+
+          <line x1="55" y1="110" x2="55" y2="90" stroke="black" stroke-width="1"/>
+          <circle cx="55" cy="110" r="2" fill="black" stroke="black"/>
+          <circle cx="55" cy="100" r="5" fill="transparent" stroke="black"/>
+          <circle cx="55" cy="90" r="2" fill="black" stroke="black"/>
+
+        }
+
+        @if(!rmu.different){
+          <text x="40" y="-30" text-anchor="middle" fill="black" font-size="14">
+            {{ rmu.name }}
+          </text>
+          <circle cx="40" cy="-23" r="2" fill="black" stroke="black"/>
+          <line x1="40" y1="220" x2="40" y2="-20" stroke="black" stroke-width="1"/>
+
+          <!--2 стрілки вверх-->
+          <path d="M35,10 L40,0 L45,10" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35,20 L40,10 L45,20" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <!--Вакуумний вимикач-->
+          @if(rmu.breaker){
+            <g class="breaker" (click)="toggleBreaker(rmu)">
+              <rect x="10" y="10" width="40" height="40" fill="transparent"/>
+              <line x1="40" y1="40" x2="40" y2="20" stroke="green" stroke-width="3"/>
+            </g>
+
+          }
+          @if(!rmu.breaker){
+            <g class="breaker" (click)="toggleBreaker(rmu)">
+              <rect x="20" y="10" width="40" height="40" fill="transparent"/>
+              <line x1="40" y1="40" x2="40" y2="20" stroke="#f0f0f0" stroke-width="3"/>
+              <line x1="40" y1="40" x2="30" y2="20" stroke="red" stroke-width="2"/>
+            </g>
+          }
+
+
+<!--          <rect x="33" y="22" width="15" height="15" fill="white" stroke="black" stroke-width="1"/>-->
+          <!--2 стрілки вниз-->
+          <path d="M35,40 L40,50 L45,40" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M35,50 L40,60 L45,50" fill="none" stroke="black" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+
+
+
+
+          <text x="10" y="70" text-anchor="middle" fill="black" font-size="14">
+            {{ rmu.p }}
+          </text>
+
+          <text x="10" y="85" text-anchor="middle" fill="black" font-size="14">
+            {{ rmu.relay_protection }}
+          </text>
+
+
+          <circle cx="40" cy="110" r="2" fill="black" stroke="black"/>
+          <circle cx="40" cy="100" r="5" fill="transparent" stroke="black"/>
+          <circle cx="40" cy="90" r="2" fill="black" stroke="black"/>
+
+          <line x1="25" y1="110" x2="25" y2="90" stroke="black" stroke-width="1"/>
+          <circle cx="25" cy="110" r="2" fill="black" stroke="black"/>
+          <circle cx="25" cy="100" r="5" fill="transparent" stroke="black"/>
+          <circle cx="25" cy="90" r="2" fill="black" stroke="black"/>
+
+          <line x1="55" y1="110" x2="55" y2="90" stroke="black" stroke-width="1"/>
+          <circle cx="55" cy="110" r="2" fill="black" stroke="black"/>
+          <circle cx="55" cy="100" r="5" fill="transparent" stroke="black"/>
+          <circle cx="55" cy="90" r="2" fill="black" stroke="black"/>
+
+          <circle cx="40" cy="130" r="2" fill="black" stroke="black"/>
+          <line x1="50" y1="130" x2="10" y2="130" stroke="black" stroke-width="1"/>
+          <!--Правіше від центру комірки заземляючі ножі.-->
+          <line x1="64" y1="130" x2="52" y2="126" stroke="black" stroke-width="1"/>
+          <line x1="70" y1="130" x2="64" y2="130" stroke="black" stroke-width="1"/>
+          <line x1="71" y1="126" x2="71" y2="134" stroke="black" stroke-width="1"/>
+          <line x1="73" y1="128" x2="73" y2="132" stroke="black" stroke-width="1"/>
+          <line x1="75" y1="129" x2="75" y2="131" stroke="black" stroke-width="1"/>
+
+          <line x1="10" y1="130" x2="10" y2="140" stroke="black" stroke-width="1"/>
+          <!--УПН-->
+          <line x1="2" y1="158" x2="18" y2="144" stroke="black" stroke-width="1"/>
+          <line x1="2" y1="158" x2="2" y2="161" stroke="black" stroke-width="1"/>
+          <line x1="18" y1="144" x2="18" y2="140" stroke="black" stroke-width="1"/>
+          <rect x="5" y="140" width="10" height="20" fill="transparent" stroke="black" stroke-width="1"/>
+          <line x1="10" y1="164" x2="10" y2="160" stroke="black" stroke-width="1"/>
+          <line x1="6" y1="164" x2="14" y2="164" stroke="black" stroke-width="1"/>
+          <line x1="8" y1="166" x2="12" y2="166" stroke="black" stroke-width="1"/>
+          <line x1="9" y1="168" x2="11" y2="168" stroke="black" stroke-width="1"/>
+
+
+        }
+
+      </g>
+    }
+
+    <!--Лінії від MVC до комірок-->
+    <!--Лінія від MVC1 до комірки9-->
+    <line x1="140" y1="420" x2="140" y2="380" stroke="black" stroke-width="1"/>
+    <line x1="140" y1="380" x2="640" y2="380" stroke="black" stroke-width="1"/>
+    <line x1="640" y1="380" x2="640" y2="340" stroke="black" stroke-width="1"/>
+    <!--Лінія від MVC2 до комірки7-->
+    <line x1="300" y1="420" x2="300" y2="385" stroke="black" stroke-width="1"/>
+    <line x1="300" y1="385" x2="730" y2="385" stroke="black" stroke-width="1"/>
+    <line x1="730" y1="385" x2="730" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <!--Лінія від MVC3 до комірки5-->
+    <line x1="450" y1="420" x2="450" y2="390" stroke="black" stroke-width="1"/>
+    <line x1="820" y1="390" x2="450" y2="390" stroke="black" stroke-width="1"/>
+    <line x1="820" y1="390" x2="820" y2="340" stroke="black" stroke-width="1"/>
+
+    <!--Лінія від MVC4 до комірки3-->
+    <line x1="600" y1="420" x2="600" y2="395" stroke="black" stroke-width="1"/>
+    <line x1="910" y1="395" x2="600" y2="395" stroke="black" stroke-width="1"/>
+    <line x1="910" y1="395" x2="910" y2="340" stroke="black" stroke-width="1"/>
+
+    <!--Лінія від MVC5 до комірки4-->
+    <line x1="750" y1="420" x2="750" y2="400" stroke="black" stroke-width="1"/>
+    <line x1="940" y1="400" x2="750" y2="400" stroke="black" stroke-width="1"/>
+    <line x1="940" y1="400" x2="940" y2="370" stroke="black" stroke-width="1"/>
+    <line x1="1180" y1="370" x2="940" y2="370" stroke="black" stroke-width="1"/>
+    <line x1="1180" y1="370" x2="1180" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <!--Лінія від MVC6 до комірки6-->
+    <line x1="900" y1="420" x2="900" y2="405" stroke="black" stroke-width="1"/>
+    <line x1="945" y1="405" x2="900" y2="405" stroke="black" stroke-width="1"/>
+    <line x1="945" y1="405" x2="945" y2="375" stroke="black" stroke-width="1"/>
+    <line x1="1270" y1="375" x2="945" y2="375" stroke="black" stroke-width="1"/>
+    <line x1="1270" y1="375" x2="1270" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <!--Лінія від MVC7 до комірки8-->
+    <line x1="1050" y1="420" x2="1050" y2="380" stroke="black" stroke-width="1"/>
+    <line x1="1360" y1="380" x2="1050" y2="380" stroke="black" stroke-width="1"/>
+    <line x1="1360" y1="380" x2="1360" y2="340" stroke="black" stroke-width="1"/>
+
+    <!--Лінія від MVC8 до комірки10-->
+    <line x1="1200" y1="420" x2="1200" y2="385" stroke="black" stroke-width="1"/>
+    <line x1="1450" y1="385" x2="1200" y2="385" stroke="black" stroke-width="1"/>
+    <line x1="1450" y1="385" x2="1450" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <!--Лінія від MVC9 до комірки12-->
+    <line x1="1350" y1="420" x2="1350" y2="390" stroke="black" stroke-width="1"/>
+    <line x1="1540" y1="390" x2="1350" y2="390" stroke="black" stroke-width="1"/>
+    <line x1="1540" y1="390" x2="1540" y2="340" stroke="black" stroke-width="1"/>
+
+    <!--Лінія від MVC10 до комірки13-->
+    <line x1="1500" y1="420" x2="1500" y2="395" stroke="black" stroke-width="1"/>
+    <line x1="2050" y1="395" x2="1500" y2="395" stroke="black" stroke-width="1"/>
+    <line x1="2050" y1="635" x2="2050" y2="395" stroke="black" stroke-width="1"/>
+    <line x1="45" y1="635" x2="2050" y2="635" stroke="black" stroke-width="1"/>
+    <line x1="45" y1="365" x2="45" y2="635" stroke="black" stroke-width="1"/>
+    <line x1="45" y1="365" x2="460" y2="365" stroke="black" stroke-width="1"/>
+    <line x1="460" y1="365" x2="460" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <!--Лінія від MVC11 до комірки11-->
+    <line x1="1650" y1="420" x2="1650" y2="400" stroke="black" stroke-width="1"/>
+    <line x1="2045" y1="400" x2="1650" y2="400" stroke="black" stroke-width="1"/>
+    <line x1="2045" y1="630" x2="2045" y2="400" stroke="black" stroke-width="1"/>
+    <line x1="50" y1="630" x2="2045" y2="630" stroke="black" stroke-width="1"/>
+    <line x1="50" y1="370" x2="50" y2="630" stroke="black" stroke-width="1"/>
+    <line x1="50" y1="370" x2="550" y2="370" stroke="black" stroke-width="1"/>
+    <line x1="550" y1="370" x2="550" y2="340" stroke="black" stroke-width="1"/>
+
+    <!--Лінія від MVC12 до комірки16-->
+    <line x1="1800" y1="420" x2="1800" y2="370" stroke="black" stroke-width="1"/>
+    <line x1="1720" y1="370" x2="1800" y2="370" stroke="black" stroke-width="1"/>
+    <line x1="1720" y1="370" x2="1720" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <!--Лінія від MVC13 до комірки14-->
+    <line x1="1950" y1="420" x2="1950" y2="375" stroke="black" stroke-width="1"/>
+    <line x1="1630" y1="375" x2="1950" y2="375" stroke="black" stroke-width="1"/>
+    <line x1="1630" y1="375" x2="1630" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <!--Лінія від комірки18 до комірки15-->
+    <line x1="1810" y1="370" x2="1810" y2="340" stroke="black" stroke-width="1"/>
+    <line x1="2070" y1="370" x2="1810" y2="370" stroke="black" stroke-width="1"/>
+    <line x1="2070" y1="647" x2="2070" y2="370" stroke="black" stroke-width="1"/>
+    <line x1="30" y1="647" x2="2070" y2="647" stroke="black" stroke-width="1"/>
+    <line x1="30" y1="647" x2="30" y2="360" stroke="black" stroke-width="1"/>
+    <line x1="30" y1="360" x2="370" y2="360" stroke="black" stroke-width="1"/>
+    <line x1="370" y1="360" x2="370" y2="340" stroke="black" stroke-width="1"/>
+
+
+    <g (click)="openView('mvc')">
+    <rect
+      x="60"
+      y="420"
+      width="1980"
+      height="200"
+      fill="transparent"
+      stroke="black"
+      stroke-width="2"
+      stroke-dasharray="6,4"
+      rx="10"
+    />
+    @for (rmu of mvc; track rmu.id) {
+      <g [attr.transform]="'translate(' + rmu.x + ',' + rmu.y + ')'">
+        <text x="70" y="-5" text-anchor="middle" font-weight="bold" fill="black" font-size="14">
+          {{ rmu.name }}
+        </text>
+        <rect width="140" height="140" fill="transparent" rx="5" stroke="black"></rect>
+        <text x="70" y="50" text-anchor="middle" fill="black" font-weight="bold" font-size="24">
+          {{ rmu.p }} кВ
+        </text>
+        <text x="70" y="90" text-anchor="middle" fill="black" font-weight="bold" font-size="24">
+          {{ rmu.soc }} %
+        </text>
+      </g>
+    }
+    </g>
+  </svg>
+<!--  <div class="down-arrow" >-->
+<!--    <svg width="36" height="36" viewBox="0 0 24 24" fill="none">-->
+<!--      <path d="M6 9L12 15L18 9" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round"/>-->
+<!--    </svg>-->
+<!--  </div>-->
+</div>

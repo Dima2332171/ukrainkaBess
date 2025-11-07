@@ -1,0 +1,10 @@
+
+.oneline-diagram text {
+  font-size: 6px;
+}
+
+.main-content-wrapper {
+  display: flex;
+  overflow: hidden;
+  margin-top: 50px;
+}
