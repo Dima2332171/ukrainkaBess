@@ -2,7 +2,7 @@
   display: block;
   width: 100vw;
   height: 100vh;
-  background-color: #f0f0f0;
+  background-color: var(--color-background);
 }
 
 .diagram-container {
@@ -15,31 +15,11 @@ svg {
   height: 100%;
 }
 
-.up-arrow {
+.back-button {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 16px;
+  left: 16px;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
   transition: all 0.2s ease;
-  z-index: 10;
 }
 
-.up-arrow {
-  top: 20px;
-}
-
-
-.up-arrow:active {
-  transform: translateX(-50%) scale(0.9);
-}
-
-.up-arrow svg path {
-  stroke: #3b82f6;
-  transition: stroke 0.2s ease;
-}
-
-.up-arrow:hover svg path {
-  stroke: #2563eb;
-}

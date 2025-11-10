@@ -13,8 +13,8 @@ export class Main {
   viewBox = '0 0 2100 350';
 
   oru: any[] = [
-    { id: 'r1', x: 730,   y: -290 },
-    { id: 'r2', x: 1220,  y: -290 },
+    { id: 'r1', x: 730,   y: -290, breaker: true, earthing_switch_1: true },
+    { id: 'r2', x: 1220,  y: -290, breaker: true, earthing_switch_1: true},
   ]
 
 
@@ -44,19 +44,21 @@ export class Main {
   ];
 
   mvc: any[] = [
-    { name: 'MVC 1', id: 1, x: 80,   y: 450, p: 9.876, soc: 78 },
-    { name: 'MVC 2', id: 2, x: 230,  y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 3', id: 3, x: 380,  y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 4', id: 4, x: 530,  y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 5', id: 5, x: 680,  y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 6', id: 6, x: 830, y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 7', id: 7, x: 980, y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 8', id: 8, x: 1130, y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 9', id: 9, x: 1280, y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 10', id: 10, x: 1430, y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 11', id: 11, x: 1580, y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 12', id: 12, x: 1730, y: 450, p: 9.876, soc: 78  },
-    { name: 'MVC 13', id: 13, x: 1880, y: 450, p: 9.876, soc: 78  },
+    { name: 'ТВП 1', id: 1, x: 320,   y: 450, p: 9.876, soc: 78 },
+    { name: 'MVC 10', id: 2, x: 410,   y: 450, p: 9.876, soc: 78 },
+    { name: 'MVC 11', id: 3, x: 500,  y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 1', id: 4, x: 590,  y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 2', id: 5, x: 680,  y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 3', id: 6, x: 770,  y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 4', id: 7, x: 860, y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 5', id: 8, x: 1130, y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 6', id: 9, x: 1220, y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 7', id: 10, x: 1310, y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 8', id: 11, x: 1400, y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 9', id: 12, x: 1490, y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 12', id: 13, x: 1580, y: 450, p: 9.876, soc: 78  },
+    { name: 'MVC 13', id: 14, x: 1670, y: 450, p: 9.876, soc: 78  },
+    { name: 'ТВП 2', id: 15, x: 1760,   y: 450, p: 9.876, soc: 78 },
 
   ];
 

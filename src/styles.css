@@ -6,3 +6,23 @@ html, body {
   height: 100%;
   overflow: hidden;
 }
+
+:root {
+  --color-background: #f0f0f0;
+  --color-element: #000;
+  --color-helper-breaker: #f0f0f0;
+  --app-secondary-button-hover-background: #616161;
+  --app-text-color: #34495e;
+
+
+}
+
+body.light-theme {
+  --color-background: #1a1a1a;;
+  --color-element: #f0f0f0;
+  --color-helper-breaker: #1a1a1a;
+  --app-text-color: #e0e0e0;
+
+  --app-secondary-button-hover-background: #727b87;
+
+}

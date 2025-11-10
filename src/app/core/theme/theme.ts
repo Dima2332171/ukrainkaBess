@@ -5,7 +5,7 @@ import {Injectable, Renderer2, RendererFactory2} from '@angular/core';
 })
 export class Theme {
   private renderer: Renderer2;
-  private currentTheme: string = 'dark-theme';
+  private currentTheme: string = 'light-theme';
 
   constructor(rendererFactory: RendererFactory2) {
     this.renderer = rendererFactory.createRenderer(null, null);

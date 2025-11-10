@@ -12,6 +12,7 @@ export class Inverter {
   @Output() viewChange = new EventEmitter<string>();
 
 
+
   goBack() {
     this.back.emit();
   }

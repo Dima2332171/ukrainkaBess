@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {OneLine} from './components/one-line/one-line';
-import {Theme} from './core/theme';
+import {Theme} from './core/theme/theme';
 import {Stack} from './components/stack/stack';
 import {Inverter} from './components/inverter/inverter';
 import {Rack} from './components/rack/rack';

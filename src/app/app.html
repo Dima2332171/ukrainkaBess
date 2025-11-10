@@ -1,7 +1,11 @@
-<header>
-  <button class="theme-toggle-button" (click)="toggleTheme()">
-    <i class="fa-solid" [class.fa-sun]="currentTheme === 'dark-theme'" [class.fa-moon]="currentTheme === 'light-theme'"></i>
-  </button>
+<header class="header">
+  <div class="header-right">
+    <button class="theme-toggle-button" (click)="toggleTheme()">
+      <i class="fa-solid"
+         [class.fa-sun]="currentTheme === 'dark-theme'"
+         [class.fa-moon]="currentTheme === 'light-theme'"></i>
+    </button>
+  </div>
 </header>
 
 <div class="main-content">

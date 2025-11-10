@@ -22,7 +22,7 @@ export class OneLine {
 
   mvc_10mWh: any[] = [
     {
-      name: 'MVC 1', id: 1, x: 30,   y: -90, soc: 100,
+      name: 'MVC 1', id: 1, x: 30,   y: -200, soc: 100,
       bess:
         [
           {name: 'bess', id: 1.1, x: 2, y: 278},
@@ -37,11 +37,11 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 100, x: 40, y:10},
+          {name: 'transformer', id: 100, x: 45, y:10},
         ],
     },
     {
-      name: 'MVC 2', id: 2, x: 260,  y: -90, soc: 90,
+      name: 'MVC 2', id: 2, x: 260,  y: -200, soc: 90,
       bess:
         [
           {name: 'bess', id: 2.1, x: 2, y: 278},
@@ -56,11 +56,11 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 101, x: 40, y:10}
+          {name: 'transformer', id: 101, x: 45, y:10}
         ],
     },
     {
-      name: 'MVC 3', id: 3, x: 490,  y: -90, soc: 99,
+      name: 'MVC 3', id: 3, x: 490,  y: -200, soc: 99,
       bess:
         [
           {name: 'bess', id: 3.1, x: 2, y: 278},
@@ -75,11 +75,11 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 102, x: 40, y:10}
+          {name: 'transformer', id: 102, x: 45, y:10}
         ],
     },
     {
-      name: 'MVC 4', id: 4, x: 720,  y: -90, soc: 92,
+      name: 'MVC 4', id: 4, x: 720,  y: -200, soc: 92,
       bess:
         [
           {name: 'bess', id: 4.1, x: 2, y: 278},
@@ -94,11 +94,11 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 103, x: 40, y:10}
+          {name: 'transformer', id: 103, x: 45, y:10}
         ],
     },
     {
-      name: 'MVC 5', id: 5, x: 950,  y: -90, soc: 99,
+      name: 'MVC 5', id: 5, x: 950,  y: -200, soc: 99,
       bess:
         [
           {name: 'bess', id: 5.1, x: 2, y: 278},
@@ -113,11 +113,11 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 104, x: 40, y:10}
+          {name: 'transformer', id: 104, x: 45, y:10}
         ],
     },
     {
-      name: 'MVC 6', id: 6, x: 1180, y: -90, soc: 79,
+      name: 'MVC 6', id: 6, x: 1180, y: -200, soc: 79,
       bess:
         [
           {name: 'bess', id: 6.1, x: 2, y: 278},
@@ -132,11 +132,11 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 105, x: 40, y:10}
+          {name: 'transformer', id: 105, x: 45, y:10}
         ],
     },
     {
-      name: 'MVC 7', id: 7, x: 1410, y: -90, soc: 80,
+      name: 'MVC 7', id: 7, x: 1410, y: -200, soc: 80,
       bess:
         [
           {name: 'bess', id: 7.1, x: 2, y: 278},
@@ -151,11 +151,11 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 106, x: 40, y:10}
+          {name: 'transformer', id: 106, x: 45, y:10}
         ],
     },
     {
-      name: 'MVC 8', id: 8, x: 1640, y: -90, soc: 96,
+      name: 'MVC 8', id: 8, x: 1640, y: -200, soc: 96,
       bess:
         [
           {name: 'bess', id: 8.1, x: 2, y: 278},
@@ -170,11 +170,11 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 107, x: 40, y:10}
+          {name: 'transformer', id: 107, x: 45, y:10}
         ],
     },
     {
-      name: 'MVC 9', id: 9, x: 1870, y: -90, soc: 1,
+      name: 'MVC 9', id: 9, x: 1870, y: -200, soc: 1,
       bess:
         [
           {name: 'bess', id: 9.1, x: 2, y: 278},
@@ -189,14 +189,14 @@ export class OneLine {
         ],
       transformers:
         [
-          {name: 'transformer', id: 108, x: 40, y:10}
+          {name: 'transformer', id: 108, x: 45, y:10}
         ],
     },
   ];
 
   mvc_15mWh: any[] = [
     {
-      name: 'MVC 13', id: 13, x: 1780, y: 280, soc: 79,
+      name: 'MVC 13', id: 13, x: 1650, y: 200, soc: 79,
       bess:
         [
           {name: 'bess', id: 13.1, x: 2, y: 278},
@@ -205,18 +205,18 @@ export class OneLine {
         ],
       inverters:
         [
-          {name:'inverter', id: 91, x: 70, y: 220, p: 4.465},
+          {name:'inverter', id: 91, x: 75, y: 220, p: 4.465},
         ],
       transformers:
         [
-          {name: 'transformer', id: 108, x: 10, y:10}
+          {name: 'transformer', id: 108, x: 15, y:10}
         ],
     },
   ]
 
   mvc_20mWh: any[] = [
     {
-      name: 'MVC 10', id: 10, x: 490, y: 280, soc: 88,
+      name: 'MVC 10', id: 10, x: 250, y: 200, soc: 88,
       bess:
         [
           {name: 'bess', id: 10.1, x: 2, y: 278},
@@ -239,7 +239,7 @@ export class OneLine {
         ],
     },
     {
-      name: 'MVC 11', id: 11, x: 920,  y: 280, soc: 87,
+      name: 'MVC 11', id: 11, x: 720,  y: 200, soc: 87,
       bess:
         [
           {name: 'bess', id: 11.1, x: 2, y: 278},
@@ -262,7 +262,7 @@ export class OneLine {
         ],
     },
     {
-      name: 'MVC 12', id: 12, x: 1350,  y: 280, soc: 23,
+      name: 'MVC 12', id: 12, x: 1180,  y: 200, soc: 23,
       bess:
         [
           {name: 'bess', id: 12.1, x: 2, y: 278},
